@@ -6,6 +6,8 @@ import { CreateUserController } from "./controllers/CreateUserController";
 import { DeleteByIdUserController } from "./controllers/DeleteByIdUserController";
 import { GetAllUserController } from "./controllers/GetAllUserController";
 import { GetByIdUserController } from "./controllers/GetByIdUserController";
+import { VerifySupervisorCodeUseCase } from "../application/VerifySupervisorCodeUseCase";
+import { VerifySupervisorCodeController } from "./controllers/VerifySupervisorCodeController";
 import { InMemoryUserRepository } from "./InMemoryUserRepository"; // Importa InMemoryUserRepository
 import { MysqlUserRepository } from "./MysqlUserRepository";
 
@@ -22,6 +24,7 @@ export const getByIdUserUseCase = new GetByIdUserUseCase(mysqlUserRepository);
 export const deleteByIdUserUseCase = new DeleteByIdUserUseCase(
   mysqlUserRepository
 );
+export const verifySupervisorCodeUseCase = new VerifySupervisorCodeUseCase();
 
 // Controladores usando MysqlUserRepository
 export const createUserController = new CreateUserController(createUserUseCase);
@@ -31,6 +34,9 @@ export const getByIdUserController = new GetByIdUserController(
 );
 export const deleteByIdUserController = new DeleteByIdUserController(
   deleteByIdUserUseCase
+);
+export const verifySupervisorCodeController = new VerifySupervisorCodeController(
+  verifySupervisorCodeUseCase
 );
 
 // Casos de uso usando InMemoryUserRepository
