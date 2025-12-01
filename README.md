@@ -52,3 +52,9 @@ Fix lint issues automatically
 ```bash
 npm run lint:fix
 ```
+
+## Supervisor code registration flow
+
+- Configure the allowed supervisor codes through the `SUPERVISOR_CODES` environment variable (comma separated). Example: `SUPERVISOR_CODES=123456,654321`.
+- Verify a code before starting the registration wizard by calling `POST /users/verify-code` with `{ "code": "123456" }`.
+- A successful verification returns HTTP `200` plus a descriptive message so the frontend can navigate to the rest of the registration form. Invalid or missing codes return the corresponding `4xx` error.
